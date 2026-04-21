@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Writing — Fangzhong (Fiona) Xu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300;1,9..40,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1a1714;
+      --ink-light: #5c534a;
+      --ink-faint: #a09890;
+      --paper: #faf8f5;
+      --paper-warm: #f4f0e8;
+      --paper-mid: #ede8df;
+      --accent: #c4603a;
+      --accent-light: #e8a882;
+      --accent-pale: #f5e8e0;
+      --teal: #3a7c6e;
+      --serif: 'Lora', Georgia, serif;
+      --sans: 'DM Sans', sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1.25rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(250,248,245,0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--paper-mid);
+    }
+
+    .nav-name {
+      font-family: var(--serif);
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { font-size: 0.875rem; color: var(--ink-light); text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+
+    .page-header {
+      padding: 9rem 0 4rem;
+      background: var(--paper-warm);
+      border-bottom: 1px solid var(--paper-mid);
+    }
+
+    .container { max-width: 860px; margin: 0 auto; padding: 0 3rem; }
+
+    .page-label {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.875rem;
+    }
+
+    .page-title {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .page-desc {
+      font-size: 1rem;
+      color: var(--ink-light);
+      max-width: 540px;
+      line-height: 1.7;
+    }
+
+    /* ESSAY FULL */
+    .essay-section {
+      padding: 5rem 0;
+      border-bottom: 1px solid var(--paper-mid);
+    }
+
+    .essay-meta {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .essay-category {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.65rem;
+      background: var(--accent-pale);
+      color: var(--accent);
+      border-radius: 2px;
+    }
+
+    .essay-date {
+      font-size: 0.8rem;
+      color: var(--ink-faint);
+    }
+
+    .essay-title {
+      font-family: var(--serif);
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.3;
+      margin-bottom: 0.5rem;
+    }
+
+    .essay-subtitle {
+      font-family: var(--serif);
+      font-size: 1rem;
+      font-style: italic;
+      color: var(--ink-faint);
+      margin-bottom: 2.5rem;
+    }
+
+    .essay-body {
+      max-width: 620px;
+    }
+
+    .essay-body p {
+      font-size: 0.975rem;
+      color: var(--ink-light);
+      line-height: 1.85;
+      margin-bottom: 1.25rem;
+    }
+
+    .essay-body p:last-child { margin-bottom: 0; }
+
+    .essay-body strong { color: var(--ink); font-weight: 500; }
+
+    .essay-body em { font-style: italic; }
+
+    .essay-pullquote {
+      padding: 1.5rem 1.75rem;
+      border-left: 3px solid var(--accent);
+      background: var(--accent-pale);
+      border-radius: 0 2px 2px 0;
+      margin: 2rem 0;
+    }
+
+    .essay-pullquote p {
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      font-style: italic;
+      color: var(--accent);
+      line-height: 1.65;
+      margin: 0 !important;
+    }
+
+    /* PLACEHOLDER ESSAYS */
+    .essay-placeholder {
+      padding: 5rem 0;
+      border-bottom: 1px solid var(--paper-mid);
+    }
+
+    .placeholder-inner {
+      padding: 2.5rem;
+      border: 1.5px dashed var(--paper-mid);
+      border-radius: 2px;
+      display: flex;
+      align-items: flex-start;
+      gap: 2rem;
+    }
+
+    .placeholder-num {
+      font-family: var(--serif);
+      font-size: 2rem;
+      font-style: italic;
+      color: var(--paper-mid);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .placeholder-content {}
+    .placeholder-category {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-bottom: 0.5rem;
+    }
+
+    .placeholder-title {
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: var(--ink-faint);
+      margin-bottom: 0.5rem;
+    }
+
+    .placeholder-desc {
+      font-size: 0.875rem;
+      color: var(--ink-faint);
+      font-style: italic;
+    }
+
+    footer {
+      background: var(--ink);
+      padding: 1.5rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-name {
+      font-family: var(--serif);
+      font-size: 0.85rem;
+      font-style: italic;
+      color: rgba(250,248,245,0.35);
+    }
+
+    .footer-pages { display: flex; gap: 1.5rem; }
+    .footer-pages a { font-size: 0.8rem; color: rgba(250,248,245,0.35); text-decoration: none; transition: color 0.2s; }
+    .footer-pages a:hover { color: var(--accent-light); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-header * { animation: fadeUp 0.7s ease forwards; }
+    .page-label { animation-delay: 0.1s; opacity: 0; }
+    .page-title { animation-delay: 0.25s; opacity: 0; }
+    .page-desc { animation-delay: 0.4s; opacity: 0; }
+
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.25rem; }
+      .container { padding: 0 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-name">Fangzhong (Fiona) Xu</a>
+    <ul class="nav-links">
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#research">Research</a></li>
+      <li><a href="writing.html" class="active">Writing</a></li>
+      <li><a href="art.html">Art</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-header">
+    <div class="container">
+      <div class="page-label">Writing</div>
+      <h1 class="page-title">Thinking out loud</h1>
+      <p class="page-desc">Essays on AI, trust, art, and society — written from the perspective of someone who builds things and watches people use them.</p>
+    </div>
+  </div>
+
+  <!-- ESSAY 1 — AI TRUST -->
+  <div class="essay-section">
+    <div class="container">
+      <div class="essay-meta">
+        <span class="essay-category">AI & Society</span>
+        <span class="essay-date">2025</span>
+      </div>
+      <h2 class="essay-title">What two different user groups taught me about AI trust</h2>
+      <p class="essay-subtitle">On resistance, privacy, and the signal hiding in a pivot.</p>
+      <div class="essay-body">
+        <p>When I built a multimodal AI workflow for my healthcare startup, I thought the hardest part would be the engineering. Get the image recognition working. Make the feedback accurate. Handle the latency. We did all of that. Then we talked to users.</p>
+
+        <p>Patients didn't want to submit photos of their bodies to an AI system owned by a company they'd just discovered. They didn't know where the images went, who could access them, or what they'd be used for. The reluctance wasn't about the feature's usefulness — the feature worked. It was about something deeper: <strong>trust, privacy, and who controls sensitive personal data.</strong></p>
+
+        <p>We pivoted. The multimodal workflow came out. The AI companion became a RAG-based text chat grounded in clinical literature, and patients were significantly more comfortable with it. We shipped it and moved on.</p>
+
+        <p>But the finding stayed with me. A few months later, I was talking to artists about a completely different platform idea — a space to help emerging artists find buyers and tell their stories. I asked whether they'd be interested in AI-powered tools to help with marketing or matching. The response was immediate and visceral. They didn't want their paintings fed into training sets. They didn't want their creative voice absorbed by a model they'd never consented to. They were afraid of their work being stolen in a form they couldn't name or litigate.</p>
+
+        <div class="essay-pullquote">
+          <p>Same fear. Different domain. A scoliosis patient and a painter, connected by the same instinct: this thing that wants to help me is also taking something from me, and I don't have any say in that exchange.</p>
+        </div>
+
+        <p>I've been thinking about what that pattern means. We talk a lot about AI adoption curves and capability thresholds — when will people start trusting AI with their medical decisions? When will AI-generated art be indistinguishable from human-made work? But these framings assume that trust is primarily a function of accuracy. If the model is good enough, people will use it.</p>
+
+        <p>What I observed suggests something different. The patients who rejected our image feature weren't doubting that the AI could analyze their posture. The artists who resisted AI tools weren't necessarily doubting the quality of the output. They were asking a different question: <strong>who owns this interaction, and what does it cost me to participate?</strong></p>
+
+        <p>Privacy is part of this. But I think it's also about something harder to quantify — a sense of sovereignty over one's own body, creative work, and data. The growing popularity of local AI tools (models that run on your own hardware, never sending data to external servers) suggests people are actively willing to accept worse performance for the sake of that sovereignty. That's a significant finding about what people actually value, and it doesn't fit neatly into most product roadmaps.</p>
+
+        <p>There's a broader echo chamber problem here too. When AI systems become indispensable — when we turn to them not just for information but for perspective — we lose something that conversations with other humans provide: genuine disagreement, outside context, the friction of a worldview that doesn't mirror your own. An AI that agrees with everything you say, or calibrates its responses to match your existing beliefs, isn't a neutral tool. It's an amplifier of whatever you already think. At scale, that matters.</p>
+
+        <p>The question I keep coming back to is this: the decisions being made right now about how AI systems handle data, express disagreement, and represent the interests of their users will shape how millions of people think and create. Those decisions deserve more empirical scrutiny than they're currently getting — especially from people who've watched real users push back in real time.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PLACEHOLDER ESSAYS -->
+  <div class="essay-placeholder">
+    <div class="container">
+      <div class="placeholder-inner">
+        <div class="placeholder-num">02</div>
+        <div class="placeholder-content">
+          <div class="placeholder-category">Art & Politics</div>
+          <div class="placeholder-title">Art in public space: how walls carry what databases cannot</div>
+          <div class="placeholder-desc">On the relationship between public art, political memory, and the limits of archiving human expression. Coming soon.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="essay-placeholder">
+    <div class="container">
+      <div class="placeholder-inner">
+        <div class="placeholder-num">03</div>
+        <div class="placeholder-content">
+          <div class="placeholder-category">Art & Society</div>
+          <div class="placeholder-title">The emerging artist's dilemma: time, visibility, and who gets to be discovered</div>
+          <div class="placeholder-desc">On graduation shows, residencies, and the infrastructure of art careers that most people never see. Coming soon.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span class="footer-name">Fangzhong (Fiona) Xu · 2026</span>
+    <div class="footer-pages">
+      <a href="index.html">Home</a>
+      <a href="writing.html">Writing</a>
+      <a href="art.html">Art</a>
+      <a href="https://github.com/fangzhongfionaxu" target="_blank">GitHub</a>
+    </div>
+  </footer>
+
+</body>
+</html>

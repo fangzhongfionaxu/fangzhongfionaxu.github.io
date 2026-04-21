@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Art — Fangzhong (Fiona) Xu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300;1,9..40,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1a1714;
+      --ink-light: #5c534a;
+      --ink-faint: #a09890;
+      --paper: #faf8f5;
+      --paper-warm: #f4f0e8;
+      --paper-mid: #ede8df;
+      --accent: #c4603a;
+      --accent-light: #e8a882;
+      --accent-pale: #f5e8e0;
+      --serif: 'Lora', Georgia, serif;
+      --sans: 'DM Sans', sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1.25rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(250,248,245,0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--paper-mid);
+    }
+
+    .nav-name { font-family: var(--serif); font-size: 1rem; font-weight: 500; color: var(--ink); text-decoration: none; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { font-size: 0.875rem; color: var(--ink-light); text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+
+    .page-header {
+      padding: 9rem 0 4rem;
+      background: var(--paper-warm);
+      border-bottom: 1px solid var(--paper-mid);
+    }
+
+    .container { max-width: 960px; margin: 0 auto; padding: 0 3rem; }
+
+    .page-label { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.875rem; opacity: 0; animation: fadeUp 0.7s ease forwards 0.1s; }
+    .page-title { font-family: var(--serif); font-size: clamp(2rem, 4vw, 3rem); font-weight: 500; color: var(--ink); line-height: 1.2; margin-bottom: 1rem; opacity: 0; animation: fadeUp 0.7s ease forwards 0.25s; }
+    .page-desc { font-size: 1rem; color: var(--ink-light); max-width: 540px; line-height: 1.7; opacity: 0; animation: fadeUp 0.7s ease forwards 0.4s; }
+
+    /* STATEMENT */
+    .statement {
+      padding: 5rem 0 4rem;
+      border-bottom: 1px solid var(--paper-mid);
+    }
+
+    .statement-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .statement-label { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+    .statement-title { font-family: var(--serif); font-size: 1.5rem; font-weight: 500; color: var(--ink); margin-bottom: 1.5rem; line-height: 1.3; }
+    .statement-body p { font-size: 0.95rem; color: var(--ink-light); line-height: 1.8; margin-bottom: 1.1rem; }
+    .statement-body p:last-child { margin-bottom: 0; }
+
+    .statement-aside {
+      position: sticky;
+      top: 7rem;
+      padding: 2rem;
+      background: var(--paper-warm);
+      border: 1px solid var(--paper-mid);
+      border-radius: 2px;
+    }
+
+    .statement-aside-text {
+      font-family: var(--serif);
+      font-size: 1rem;
+      font-style: italic;
+      color: var(--ink-light);
+      line-height: 1.7;
+    }
+
+    /* GALLERY */
+    .gallery {
+      padding: 4rem 0 6rem;
+    }
+
+    .gallery-label { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 2rem; }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .artwork-slot {
+      position: relative;
+      aspect-ratio: 4/5;
+      background: var(--paper-warm);
+      border: 1px solid var(--paper-mid);
+      border-radius: 2px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s;
+    }
+
+    .artwork-slot:hover { border-color: var(--accent-light); }
+
+    .artwork-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      inset: 0;
+    }
+
+    .artwork-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .artwork-placeholder-icon {
+      width: 48px;
+      height: 48px;
+      border: 1.5px dashed var(--paper-mid);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .artwork-placeholder-icon svg { width: 20px; height: 20px; stroke: var(--ink-faint); fill: none; }
+
+    .artwork-placeholder-text {
+      font-family: var(--serif);
+      font-size: 0.875rem;
+      font-style: italic;
+      color: var(--ink-faint);
+    }
+
+    .artwork-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(26,23,20,0.7), transparent);
+      padding: 1.5rem 1.25rem 1rem;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .artwork-slot:hover .artwork-caption { opacity: 1; }
+
+    .artwork-title {
+      font-family: var(--serif);
+      font-size: 0.9rem;
+      font-style: italic;
+      color: rgba(250,248,245,0.9);
+    }
+
+    .artwork-medium {
+      font-size: 0.75rem;
+      color: rgba(250,248,245,0.55);
+      margin-top: 2px;
+    }
+
+    /* HOW TO ADD */
+    .how-to-add {
+      padding: 3rem;
+      background: var(--paper-warm);
+      border: 1px solid var(--paper-mid);
+      border-radius: 2px;
+      margin-top: 2rem;
+    }
+
+    .how-to-label { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 0.75rem; }
+    .how-to-title { font-family: var(--serif); font-size: 1.1rem; font-weight: 500; color: var(--ink); margin-bottom: 0.75rem; }
+    .how-to-body { font-size: 0.875rem; color: var(--ink-light); line-height: 1.7; }
+    .how-to-body code { font-family: monospace; background: var(--paper-mid); padding: 0.1em 0.4em; border-radius: 2px; font-size: 0.82em; color: var(--ink); }
+
+    footer {
+      background: var(--ink);
+      padding: 1.5rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-name { font-family: var(--serif); font-size: 0.85rem; font-style: italic; color: rgba(250,248,245,0.35); }
+    .footer-pages { display: flex; gap: 1.5rem; }
+    .footer-pages a { font-size: 0.8rem; color: rgba(250,248,245,0.35); text-decoration: none; transition: color 0.2s; }
+    .footer-pages a:hover { color: var(--accent-light); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.25rem; }
+      .container { padding: 0 1.5rem; }
+      .statement-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .statement-aside { position: static; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      footer { flex-direction: column; gap: 1rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-name">Fangzhong (Fiona) Xu</a>
+    <ul class="nav-links">
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#research">Research</a></li>
+      <li><a href="writing.html">Writing</a></li>
+      <li><a href="art.html" class="active">Art</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-header">
+    <div class="container">
+      <div class="page-label">Art</div>
+      <h1 class="page-title">Paintings & works</h1>
+      <p class="page-desc">I make paintings because I want to understand things I can't express in code.</p>
+    </div>
+  </div>
+
+  <!-- ARTIST STATEMENT -->
+  <section class="statement">
+    <div class="container">
+      <div class="statement-grid">
+        <div class="reveal">
+          <div class="statement-aside">
+            <p class="statement-aside-text">"Art taught me to sit with ambiguity. Building taught me to move through it. I'm trying to do both at once."</p>
+          </div>
+        </div>
+        <div class="statement-body reveal">
+          <div class="statement-label">Artist Statement</div>
+          <h2 class="statement-title">On painting and building</h2>
+          <p>My work tends to circle around people in public spaces — how individuals exist within systems larger than themselves, how collective identity forms and fractures, how a city wall or a public square holds history in ways a database cannot.</p>
+          <p>I think about art and technology as asking the same question from opposite directions: what does it mean to make something that matters to another person? Both require you to imagine a stranger — their attention, their experience, what they'll take away. The difference is that code gives you feedback almost immediately, and painting almost never does.</p>
+          <p>That slowness is part of why I keep coming back to it. In a world where I spend most of my time building things that respond in milliseconds, sitting with a canvas that won't tell you whether it's working is a discipline I need.</p>
+          <p>I'm also aware of the irony in being an artist who builds AI tools, in a moment when artists are rightly worried about what AI does to creative work. That tension is real and I don't want to paper over it. It's part of what keeps me honest about the technology I work with.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery">
+    <div class="container">
+      <div class="gallery-label reveal">Selected works</div>
+      <div class="gallery-grid">
+
+        <!-- Slot 1 — placeholder -->
+        <div class="artwork-slot reveal">
+          <div class="artwork-placeholder">
+            <div class="artwork-placeholder-icon">
+              <svg viewBox="0 0 24 24" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            </div>
+            <p class="artwork-placeholder-text">Painting coming soon</p>
+          </div>
+        </div>
+
+        <!-- Slot 2 — placeholder -->
+        <div class="artwork-slot reveal">
+          <div class="artwork-placeholder">
+            <div class="artwork-placeholder-icon">
+              <svg viewBox="0 0 24 24" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            </div>
+            <p class="artwork-placeholder-text">Painting coming soon</p>
+          </div>
+        </div>
+
+        <!-- Slot 3 — placeholder -->
+        <div class="artwork-slot reveal">
+          <div class="artwork-placeholder">
+            <div class="artwork-placeholder-icon">
+              <svg viewBox="0 0 24 24" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            </div>
+            <p class="artwork-placeholder-text">Painting coming soon</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- HOW TO ADD PAINTINGS -->
+      <div class="how-to-add reveal">
+        <div class="how-to-label">For you — how to add paintings</div>
+        <div class="how-to-title">Replacing the placeholders with your work</div>
+        <div class="how-to-body">
+          <p>Upload your painting images to the same folder as this file. Then replace each <code>&lt;div class="artwork-placeholder"&gt;...&lt;/div&gt;</code> block with:</p>
+          <p><code>&lt;img src="your-painting-filename.jpg" alt="Title of painting"&gt;</code></p>
+          <p>Add a caption by including inside the slot, after the img tag:<br>
+          <code>&lt;div class="artwork-caption"&gt;&lt;div class="artwork-title"&gt;Title&lt;/div&gt;&lt;div class="artwork-medium"&gt;Medium, Year&lt;/div&gt;&lt;/div&gt;</code></p>
+          <p>Recommended image size: at least 800px wide, JPG or WebP format for best loading speed.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span class="footer-name">Fangzhong (Fiona) Xu · 2026</span>
+    <div class="footer-pages">
+      <a href="index.html">Home</a>
+      <a href="writing.html">Writing</a>
+      <a href="art.html">Art</a>
+      <a href="https://github.com/fangzhongfionaxu" target="_blank">GitHub</a>
+    </div>
+  </footer>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
