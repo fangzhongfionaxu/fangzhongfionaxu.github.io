@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fangzhong (Fiona) Xu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300;1,9..40,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1a1714;
+      --ink-light: #5c534a;
+      --ink-faint: #a09890;
+      --paper: #faf8f5;
+      --paper-warm: #f4f0e8;
+      --paper-mid: #ede8df;
+      --accent: #c4603a;
+      --accent-light: #e8a882;
+      --accent-pale: #f5e8e0;
+      --teal: #3a7c6e;
+      --teal-pale: #e0efec;
+      --serif: 'Lora', Georgia, serif;
+      --sans: 'DM Sans', sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 1.25rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(250, 248, 245, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--paper-mid);
+    }
+
+    .nav-name {
+      font-family: var(--serif);
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.875rem;
+      color: var(--ink-light);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8rem 4rem 6rem 5rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-tag {
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.2s;
+    }
+
+    .hero-name {
+      font-family: var(--serif);
+      font-size: clamp(2.5rem, 4vw, 3.75rem);
+      font-weight: 500;
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.4s;
+    }
+
+    .hero-name em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-subtitle {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      font-style: italic;
+      color: var(--ink-light);
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.6s;
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      color: var(--ink-light);
+      max-width: 420px;
+      line-height: 1.75;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.8s;
+    }
+
+    .hero-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 1s;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.65rem 1.5rem;
+      border-radius: 2px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+      border: 1.5px solid var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: #a84e2e;
+      border-color: #a84e2e;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+      border: 1.5px solid var(--paper-mid);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--ink-light);
+    }
+
+    .hero-right {
+      position: relative;
+      background: var(--paper-warm);
+      overflow: hidden;
+    }
+
+    .hero-texture {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 30% 20%, rgba(196, 96, 58, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(58, 124, 110, 0.08) 0%, transparent 50%);
+    }
+
+    .hero-art-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      color: var(--ink-faint);
+    }
+
+    .brush-strokes {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      inset: 0;
+    }
+
+    /* decorative lines */
+    .hero-line {
+      position: absolute;
+      left: -1px;
+      top: 20%;
+      bottom: 20%;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, var(--paper-mid), transparent);
+    }
+
+    /* SECTION COMMON */
+    section {
+      padding: 6rem 0;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 3rem;
+    }
+
+    .section-label {
+      font-family: var(--sans);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(1.75rem, 3vw, 2.25rem);
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.25;
+      margin-bottom: 2rem;
+    }
+
+    .divider {
+      width: 48px;
+      height: 2px;
+      background: var(--accent);
+      margin-bottom: 2rem;
+    }
+
+    /* ABOUT */
+    .about {
+      background: var(--paper);
+      border-top: 1px solid var(--paper-mid);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .about-aside {
+      position: sticky;
+      top: 7rem;
+    }
+
+    .about-aside-quote {
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      font-style: italic;
+      color: var(--ink-light);
+      line-height: 1.6;
+      padding-left: 1.25rem;
+      border-left: 2px solid var(--accent);
+      margin-bottom: 2rem;
+    }
+
+    .about-meta {
+      font-size: 0.8rem;
+      color: var(--ink-faint);
+      letter-spacing: 0.04em;
+    }
+
+    .about-meta span {
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+
+    .about-body p {
+      color: var(--ink-light);
+      margin-bottom: 1.25rem;
+      font-size: 0.975rem;
+    }
+
+    .about-body p:last-child { margin-bottom: 0; }
+
+    .about-body strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    /* RESEARCH */
+    .research {
+      background: var(--paper-warm);
+      border-top: 1px solid var(--paper-mid);
+    }
+
+    .project-card {
+      background: var(--paper);
+      border: 1px solid var(--paper-mid);
+      border-radius: 2px;
+      padding: 2rem 2.25rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .project-card:hover {
+      border-color: var(--accent-light);
+      transform: translateY(-2px);
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--accent);
+      border-radius: 2px 0 0 2px;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .project-card:hover::before { opacity: 1; }
+
+    .project-meta {
+      font-size: 0.75rem;
+      color: var(--ink-faint);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .project-title {
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 0.75rem;
+      line-height: 1.35;
+    }
+
+    .project-body {
+      font-size: 0.925rem;
+      color: var(--ink-light);
+      line-height: 1.7;
+    }
+
+    .project-body p { margin-bottom: 0.75rem; }
+    .project-body p:last-child { margin-bottom: 0; }
+
+    .project-finding {
+      margin-top: 1rem;
+      padding: 0.875rem 1rem;
+      background: var(--accent-pale);
+      border-radius: 2px;
+      font-size: 0.875rem;
+      color: var(--accent);
+      font-style: italic;
+      font-family: var(--serif);
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.25rem;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      padding: 0.25rem 0.65rem;
+      background: var(--paper-warm);
+      border: 1px solid var(--paper-mid);
+      border-radius: 2px;
+      color: var(--ink-faint);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    /* SKILLS */
+    .skills {
+      background: var(--paper);
+      border-top: 1px solid var(--paper-mid);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skill-group {
+      padding: 1.5rem;
+      background: var(--paper-warm);
+      border: 1px solid var(--paper-mid);
+      border-radius: 2px;
+    }
+
+    .skill-group-title {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.875rem;
+    }
+
+    .skill-list {
+      font-size: 0.875rem;
+      color: var(--ink-light);
+      line-height: 1.8;
+    }
+
+    /* WRITING PREVIEW */
+    .writing-preview {
+      background: var(--paper-warm);
+      border-top: 1px solid var(--paper-mid);
+    }
+
+    .writing-card {
+      display: flex;
+      gap: 2rem;
+      padding: 1.75rem 0;
+      border-bottom: 1px solid var(--paper-mid);
+      text-decoration: none;
+      color: inherit;
+      transition: opacity 0.2s;
+    }
+
+    .writing-card:hover { opacity: 0.7; }
+    .writing-card:first-of-type { border-top: 1px solid var(--paper-mid); }
+
+    .writing-number {
+      font-family: var(--serif);
+      font-size: 0.8rem;
+      font-style: italic;
+      color: var(--ink-faint);
+      min-width: 24px;
+      padding-top: 4px;
+    }
+
+    .writing-info { flex: 1; }
+
+    .writing-title {
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 0.35rem;
+      line-height: 1.35;
+    }
+
+    .writing-excerpt {
+      font-size: 0.875rem;
+      color: var(--ink-faint);
+      line-height: 1.6;
+    }
+
+    .writing-arrow {
+      color: var(--ink-faint);
+      font-size: 1.1rem;
+      align-self: center;
+    }
+
+    /* CONTACT */
+    .contact {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 5rem 0;
+    }
+
+    .contact .section-label { color: var(--accent-light); }
+    .contact .section-title { color: var(--paper); }
+    .contact .divider { background: var(--accent-light); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .contact-body {
+      font-size: 0.975rem;
+      color: rgba(250,248,245,0.65);
+      line-height: 1.75;
+      margin-bottom: 2rem;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.9rem;
+      color: rgba(250,248,245,0.75);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .contact-link:hover { color: var(--accent-light); }
+
+    .contact-link-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-light);
+      min-width: 60px;
+    }
+
+    .contact-aside {
+      padding: 2.5rem;
+      border: 1px solid rgba(250,248,245,0.1);
+      border-radius: 2px;
+    }
+
+    .contact-aside-quote {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-style: italic;
+      color: rgba(250,248,245,0.7);
+      line-height: 1.65;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--ink);
+      border-top: 1px solid rgba(250,248,245,0.08);
+      padding: 1.5rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-name {
+      font-family: var(--serif);
+      font-size: 0.85rem;
+      font-style: italic;
+      color: rgba(250,248,245,0.35);
+    }
+
+    .footer-pages {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .footer-pages a {
+      font-size: 0.8rem;
+      color: rgba(250,248,245,0.35);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-pages a:hover { color: var(--accent-light); }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.25rem; }
+
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+
+      .hero-left {
+        padding: 7rem 1.75rem 3rem;
+      }
+
+      .hero-right {
+        height: 240px;
+      }
+
+      .container { padding: 0 1.75rem; }
+      section { padding: 4rem 0; }
+
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .about-aside { position: static; }
+
+      .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+
+      footer { flex-direction: column; gap: 1rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-name">Fangzhong (Fiona) Xu</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="writing.html">Writing</a></li>
+      <li><a href="art.html">Art</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <p class="hero-tag">Researcher · Builder · Artist</p>
+      <h1 class="hero-name">Fangzhong<br><em>Fiona</em> Xu</h1>
+      <p class="hero-subtitle">Asking how AI changes what it means to be human.</p>
+      <p class="hero-desc">I build systems and study people. I've shipped production healthcare apps, trained graph neural networks on academic datasets, and watched real users reject AI tools they didn't trust. That last part stuck with me the most.</p>
+      <div class="hero-links">
+        <a href="#research" class="btn btn-primary">View Research</a>
+        <a href="https://github.com/fangzhongfionaxu" target="_blank" class="btn btn-outline">GitHub</a>
+        <a href="writing.html" class="btn btn-outline">Writing</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-texture"></div>
+      <svg class="brush-strokes" viewBox="0 0 600 800" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <filter id="blur1"><feGaussianBlur stdDeviation="18"/></filter>
+          <filter id="blur2"><feGaussianBlur stdDeviation="10"/></filter>
+        </defs>
+        <!-- warm brush strokes -->
+        <ellipse cx="420" cy="200" rx="180" ry="60" fill="rgba(196,96,58,0.12)" filter="url(#blur1)" transform="rotate(-20 420 200)"/>
+        <ellipse cx="200" cy="500" rx="140" ry="45" fill="rgba(196,96,58,0.09)" filter="url(#blur1)" transform="rotate(15 200 500)"/>
+        <ellipse cx="500" cy="600" rx="100" ry="35" fill="rgba(58,124,110,0.1)" filter="url(#blur1)" transform="rotate(-35 500 600)"/>
+        <ellipse cx="150" cy="150" rx="90" ry="30" fill="rgba(58,124,110,0.08)" filter="url(#blur2)" transform="rotate(10 150 150)"/>
+        <ellipse cx="350" cy="380" rx="200" ry="50" fill="rgba(196,96,58,0.06)" filter="url(#blur1)" transform="rotate(-8 350 380)"/>
+        <!-- subtle texture lines -->
+        <line x1="80" y1="720" x2="520" y2="680" stroke="rgba(196,96,58,0.08)" stroke-width="1.5"/>
+        <line x1="60" y1="740" x2="480" y2="710" stroke="rgba(196,96,58,0.05)" stroke-width="1"/>
+      </svg>
+      <div class="hero-line"></div>
+
+      <!-- placeholder text for art -->
+      <div style="position:absolute; bottom:2rem; right:2rem; text-align:right;">
+        <p style="font-family:'Lora',serif; font-style:italic; font-size:0.8rem; color:rgba(90,75,65,0.4); line-height:1.5;">artwork coming soon</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-aside reveal">
+          <div class="section-label">About</div>
+          <blockquote class="about-aside-quote">
+            "The gap between what AI can do and what people will actually let it do is one of the most important questions in the field."
+          </blockquote>
+          <div class="about-meta">
+            <span>Wellesley College, B.A. CS · May 2026</span>
+            <span>Minor in Mathematics & Art History</span>
+            <span>MIT Cross-Registration & Research</span>
+            <span>GPA: 3.72</span>
+          </div>
+        </div>
+        <div class="about-body reveal">
+          <h2 class="section-title">Why AI safety matters to me</h2>
+          <div class="divider"></div>
+          <p>I didn't come to AI safety through a textbook. I came through my users.</p>
+          <p>When I built a multimodal AI workflow for my healthcare startup, patients didn't want to feed their medical images into a chatbot owned by a company they'd just discovered. When I talked to artists about a platform I was designing for them, they didn't want their paintings used to train models they'd never consented to. These weren't irrational fears — they were people protecting something real: their bodies, their creativity, their autonomy.</p>
+          <p>I started noticing patterns. AI systems that quietly agree with everything you say, reinforcing your beliefs rather than offering the outside perspective a trusted friend or doctor would give. Tools that collect personal data in ways users don't fully understand. Creative professionals whose life's work gets absorbed into training sets without credit or compensation.</p>
+          <p>What worries me most isn't that AI will become malicious. It's that AI will become <strong>indispensable before we've figured out what it owes us</strong> — in terms of honesty, privacy, and genuine usefulness. The decisions being made right now about how these systems behave will shape how millions of people think, create, and relate to each other. I want to be part of making those decisions carefully.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESEARCH -->
+  <section class="research" id="research">
+    <div class="container">
+      <div class="section-label reveal">Research & Projects</div>
+      <h2 class="section-title reveal">Empirical work</h2>
+      <div class="divider reveal"></div>
+
+      <div class="project-card reveal">
+        <div class="project-meta">MIT Institute for Medical Engineering & Science · Jan – May 2025</div>
+        <h3 class="project-title">Name disambiguation in physician-scientist networks</h3>
+        <div class="project-body">
+          <p>Academic databases have a deceptively hard problem: when two researchers share a name — two different people named John Smith — their papers, affiliations, and citations get mixed up. This corrupts research impact metrics and obscures how scientific knowledge actually flows through communities.</p>
+          <p>Working in a team of three MIT undergraduates, I helped build a machine learning pipeline to disambiguate physician-scientists using data from the OpenAlex and Dimensions APIs. We started with KNN and hierarchical clustering — they didn't work well enough. After digging into the literature, we implemented a Heterogeneous Graph Convolutional Network (HGCN), treating papers as nodes and relationships (co-authorship, co-conference) as edges. Each disambiguated author became a distinct cluster.</p>
+          <div class="project-finding">Final accuracy: 90%+. What I took from this wasn't just the technical result — it was learning how to fail methodically: try something, measure it honestly, go back to the literature, try again.</div>
+        </div>
+        <div class="project-tags">
+          <span class="tag">Python</span>
+          <span class="tag">Graph Neural Networks</span>
+          <span class="tag">HGCN</span>
+          <span class="tag">OpenAlex API</span>
+          <span class="tag">Clustering</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-meta">Embrace Health · Apr 2025 – Present · Harvard Innovation Lab & StartupBootcamp</div>
+        <h3 class="project-title">What happens when users don't trust your AI</h3>
+        <div class="project-body">
+          <p>I co-founded Embrace Health to help scoliosis patients manage their treatment between clinic visits. The original product included a multimodal AI workflow — patients could photograph their posture or brace fit and get AI-assisted feedback. We built it. We shipped it. Then we talked to users.</p>
+          <p>Patients didn't want to submit photos of their bodies to an AI system owned by a company they'd just discovered. They didn't know where the images went, who could access them, or what they'd be used for. The reluctance wasn't about the feature's usefulness — it was about trust, privacy, and who controls sensitive personal data.</p>
+          <p>We pivoted. The AI companion became a RAG-based text chat using Claude 3.5 Sonnet, grounded in clinical literature. But the finding stayed with me: when I started talking to artists about a separate platform idea, I heard the exact same thing. They didn't want their paintings fed into training sets. Same fear, different domain. That pattern across two completely different user groups felt like a signal worth following.</p>
+          <div class="project-finding">The gap between what AI can do and what people will actually let it do is one of the most important and understudied problems in the field.</div>
+        </div>
+        <div class="project-tags">
+          <span class="tag">Python / FastAPI</span>
+          <span class="tag">RAG</span>
+          <span class="tag">LangChain</span>
+          <span class="tag">React Native</span>
+          <span class="tag">HIPAA</span>
+          <span class="tag">User Research</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-meta">MIT IoT Sensor Design · 2024</div>
+        <h3 class="project-title">Contactless heart rate monitoring via mmWave radar</h3>
+        <div class="project-body">
+          <p>Built a system using mmWave radar hardware (TI IWR1443) to measure heart rate variability without physical contact — processing raw radar phase signals to extract inter-beat intervals through noise filtering and peak detection, with a live iOS visualization interface.</p>
+          <p>A small demonstration that sensing the human body doesn't always require the body's permission or participation — which has its own set of implications worth thinking about.</p>
+        </div>
+        <div class="project-tags">
+          <span class="tag">Python</span>
+          <span class="tag">Signal Processing</span>
+          <span class="tag">Swift / iOS</span>
+          <span class="tag">Embedded Systems</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-meta">Deep Learning · PyTorch / PySpark</div>
+        <h3 class="project-title">Flight price prediction on 5M+ row dataset</h3>
+        <div class="project-body">
+          <p>Designed an LSTM neural network pipeline benchmarked against an XGBoost baseline, with data visualizations and comparison dashboards built on a large-scale US flight dataset. Explored how temporal sequence modeling compares with gradient-boosted approaches at scale.</p>
+        </div>
+        <div class="project-tags">
+          <span class="tag">PyTorch</span>
+          <span class="tag">PySpark</span>
+          <span class="tag">LSTM</span>
+          <span class="tag">XGBoost</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="skills" id="skills">
+    <div class="container">
+      <div class="section-label reveal">Technical Skills</div>
+      <h2 class="section-title reveal">What I work with</h2>
+      <div class="divider reveal"></div>
+      <div class="skills-grid">
+        <div class="skill-group reveal">
+          <div class="skill-group-title">Languages</div>
+          <div class="skill-list">Python · TypeScript / JavaScript · SQL · Swift · Kotlin · Java · C · HTML/CSS</div>
+        </div>
+        <div class="skill-group reveal">
+          <div class="skill-group-title">AI / ML</div>
+          <div class="skill-list">LangChain · RAG · PyTorch · TensorFlow · Scikit-learn · Hugging Face · Graph Neural Networks · MongoDB Vector</div>
+        </div>
+        <div class="skill-group reveal">
+          <div class="skill-group-title">Frameworks</div>
+          <div class="skill-list">React Native · React · Next.js · FastAPI · Flask · Django · Expo</div>
+        </div>
+        <div class="skill-group reveal">
+          <div class="skill-group-title">Infrastructure</div>
+          <div class="skill-list">AWS · GCP · Render · GitHub Actions · CI/CD · PostgreSQL · Supabase · HIPAA-compliant workflows</div>
+        </div>
+        <div class="skill-group reveal">
+          <div class="skill-group-title">Hardware & Signal</div>
+          <div class="skill-list">Embedded systems · mmWave radar · Signal processing · Bluetooth sensor integration · IoT</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WRITING PREVIEW -->
+  <section class="writing-preview" id="writing">
+    <div class="container">
+      <div class="section-label reveal">Writing</div>
+      <h2 class="section-title reveal">Thinking out loud</h2>
+      <div class="divider reveal"></div>
+
+      <a href="writing.html" class="writing-card reveal">
+        <span class="writing-number">01</span>
+        <div class="writing-info">
+          <div class="writing-title">What two different user groups taught me about AI trust</div>
+          <div class="writing-excerpt">We built a multimodal AI workflow. Real users pushed back. I pivoted — and that resistance became the most interesting question I wanted to understand.</div>
+        </div>
+        <span class="writing-arrow">→</span>
+      </a>
+
+      <a href="writing.html" class="writing-card reveal">
+        <span class="writing-number">02</span>
+        <div class="writing-info">
+          <div class="writing-title">Art in public space: how walls carry what databases cannot</div>
+          <div class="writing-excerpt">On the relationship between public art, political memory, and the limits of archiving human expression.</div>
+        </div>
+        <span class="writing-arrow">→</span>
+      </a>
+
+      <a href="writing.html" class="writing-card reveal">
+        <span class="writing-number">03</span>
+        <div class="writing-info">
+          <div class="writing-title">More writing →</div>
+          <div class="writing-excerpt">Essays on art, society, and technology.</div>
+        </div>
+        <span class="writing-arrow">→</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div>
+          <div class="section-label">Contact</div>
+          <h2 class="section-title">Let's talk</h2>
+          <div class="divider"></div>
+          <p class="contact-body">I'm currently finishing my degree at Wellesley and open to research conversations, fellowship opportunities, and collaborations at the intersection of AI, society, and human trust.</p>
+          <div class="contact-links">
+            <a href="mailto:fx100@wellesley.edu" class="contact-link">
+              <span class="contact-link-label">Email</span>
+              fx100@wellesley.edu
+            </a>
+            <a href="https://github.com/fangzhongfionaxu" target="_blank" class="contact-link">
+              <span class="contact-link-label">GitHub</span>
+              fangzhongfionaxu
+            </a>
+            <a href="tel:2135191669" class="contact-link">
+              <span class="contact-link-label">Phone</span>
+              (213) 519-1669
+            </a>
+          </div>
+        </div>
+        <div class="contact-aside">
+          <p class="contact-aside-quote">"I'm interested in the decisions being made right now about how AI systems behave — decisions that will shape how millions of people think, create, and relate to each other."</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span class="footer-name">Fangzhong (Fiona) Xu · 2026</span>
+    <div class="footer-pages">
+      <a href="index.html">Home</a>
+      <a href="writing.html">Writing</a>
+      <a href="art.html">Art</a>
+      <a href="https://github.com/fangzhongfionaxu" target="_blank">GitHub</a>
+    </div>
+  </footer>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 60);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
