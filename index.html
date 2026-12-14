@@ -113,11 +113,11 @@ html,body{overflow-x:clip}
 /* ---- Phones (2026-12-14) ---- */
 /* plant fills the whole screen, floor continues below, no fade bands */
 @container (max-aspect-ratio:4/5){.art{width:max(100cqw,120cqh);-webkit-mask:none;mask:none}.art>.ext{display:block}}
-/* no hover on touch screens: labels always show as charcoal chips; tap or swipe up opens the section */
+/* no hover on touch screens: labels always show as indigo text, no box; tap or swipe up opens the section */
 @media (hover:none){
   .q.on{background:transparent}
-  .q .w,.q .w:hover{opacity:1;color:#fff;background:var(--char);padding:12px 18px}
-  .q.press .w{color:var(--neon)}
+  .q .w,.q .w:hover{opacity:1;color:#1a0e54;background:none;padding:12px 18px;text-shadow:0 0 6px rgba(255,255,255,.95),0 0 2px #fff}
+  .q.press .w{color:#1a0e54;opacity:.55}
   .home:has(.q.tr.on) .name,.home:has(.q.tr.on) .name span{color:#1a0e54}
 }
 
@@ -177,7 +177,7 @@ const set=q=>{if(!atTop())q=qs.find(x=>x.dataset.go===below.dataset.k); // once 
 addEventListener('scroll',()=>{if(!atTop())set(null)},{passive:true});
 const pick=(x,y)=>{const r=quads.getBoundingClientRect();return qs[(y>r.top+r.height/2?2:0)+(x>r.left+r.width/2?1:0)]};
 qs.forEach(q=>{q.addEventListener('pointerenter',()=>set(q));q.addEventListener('focus',()=>set(q));
-  q.addEventListener('pointerdown',()=>q.classList.add('press'));q.addEventListener('pointerup',()=>q.classList.remove('press'));
+  q.addEventListener('pointerdown',()=>q.classList.add('press'));['pointerup','pointercancel','pointerleave'].forEach(ev=>q.addEventListener(ev,()=>q.classList.remove('press')));
   q.addEventListener('click',e=>{e.preventDefault();set(q);below.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})})});
 quads.addEventListener('pointerleave',()=>{if(atTop())set(null)});
 quads.addEventListener('pointermove',e=>{const q=pick(e.clientX,e.clientY);if(lit!==q)set(q)});
