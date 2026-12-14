@@ -87,7 +87,7 @@ html,body{height:auto}
 .home{position:relative;inset:auto;height:100vh;height:100svh;overflow:visible}
 html,body{overflow-x:clip}
 /* the floor photo carries on below the first screen, so every page sits on the same floor */
-.art>.ext{position:absolute;left:0;top:calc(100% - 2px);width:100%;height:0;background:url(assets/landing/floor-ext.jpg) top/100% auto no-repeat;pointer-events:none}
+.art>.ext{position:absolute;left:0;top:calc(100% - 2px);width:100%;height:0;background:url(assets/landing/floor-ext.jpg) top/100% auto repeat-y;pointer-events:none}
 @container (max-aspect-ratio:4/5){.art>.ext{display:none}}
 .below{position:relative;height:100vh;height:100svh}
 .pg{position:absolute;inset:0;display:none;place-items:center}
@@ -183,6 +183,11 @@ quads.addEventListener('pointerleave',()=>{if(atTop())set(null)});
 quads.addEventListener('pointermove',e=>{const q=pick(e.clientX,e.clientY);if(lit!==q)set(q)});
 addEventListener('touchstart',e=>{if(atTop()){const t=e.touches[0];const q=pick(t.clientX,t.clientY);below.dataset.k=q.dataset.go}},{passive:true});
 addEventListener('keydown',e=>{if(e.key==='Escape')scrollTo({top:0,behavior:'smooth'})});
+// Phones: swipe right on a section page to go back up to the plant screen
+let sx=null,sy=null;
+addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY},{passive:true});
+addEventListener('touchend',e=>{if(sx===null)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;
+  if(!atTop()&&dx>60&&Math.abs(dy)<Math.abs(dx)*.6&&!e.target.closest('input,textarea'))scrollTo({top:0,behavior:'smooth'})},{passive:true});
 // The floor extension reaches exactly to the bottom of the page below, so it never adds extra scroll
 const ext=document.getElementById('ext');
 const fitExt=()=>{if(!ext)return;const r=ext.parentElement.getBoundingClientRect(),end=below.getBoundingClientRect().bottom;ext.style.height=Math.max(0,end-r.bottom+2)+'px'};
