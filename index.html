@@ -78,7 +78,6 @@ a{color:inherit;text-decoration:none}
 .q.on .w{opacity:1}
 .q .w:hover,.q.press .w{color:var(--neon)}
 .q:focus-visible{outline:2px solid var(--neon);outline-offset:-6px}
-@media (hover:none){.q .w{opacity:1;color:var(--indigo);background:rgba(255,255,255,.8);padding:10px 14px}}
 .name{font-size:clamp(16px,2.75cqw,40px);white-space:nowrap}
 .name span{display:inline;margin:0 0 0 .45em;font-size:.8em;letter-spacing:.08em;vertical-align:baseline}
 .flutter{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:50;pointer-events:none}
@@ -111,6 +110,16 @@ html,body{overflow-x:clip}
 ::selection{background:#1a0e54;color:#fff}
 .name,.name span{color:#1a0e54;opacity:1}
 .home:has(.q.tr.on) .name,.home:has(.q.tr.on) .name span{color:#fff}
+/* ---- Phones (2026-12-14) ---- */
+/* plant fills the whole screen, floor continues below, no fade bands */
+@container (max-aspect-ratio:4/5){.art{width:max(100cqw,120cqh);-webkit-mask:none;mask:none}.art>.ext{display:block}}
+/* no hover on touch screens: labels always show as charcoal chips; tap or swipe up opens the section */
+@media (hover:none){
+  .q.on{background:transparent}
+  .q .w,.q .w:hover{opacity:1;color:#fff;background:var(--char);padding:12px 18px}
+  .q.press .w{color:var(--neon)}
+  .home:has(.q.tr.on) .name,.home:has(.q.tr.on) .name span{color:#1a0e54}
+}
 
 </style>
 </head>
@@ -181,7 +190,7 @@ addEventListener('resize',fitExt);fitExt();
 if('scrollRestoration' in history)history.scrollRestoration='manual';scrollTo(0,0);
 const sync=()=>{const ok=contact.value.trim().length>0&&contact.checkValidity();msg.disabled=!ok;msg.placeholder=ok?'leave a note':'Fill in your email first';send.disabled=!(ok&&msg.value.trim())};
 contact.addEventListener('input',sync);msg.addEventListener('input',sync);
-document.getElementById('note').addEventListener('submit',e=>{e.preventDefault();if(send.disabled)return;send.disabled=true;out.textContent='Sending…';fetch('https://formsubmit.co/ajax/fionaxu.sh@outlook.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'New note from your website',_template:'table',_captcha:'false',_honey:document.getElementById('honey').value,email:contact.value.trim(),note:msg.value.trim()})}).then(r=>r.json()).then(d=>{if(String(d.success)!=='true'){out.textContent=d.message?String(d.message):'Could not send. Please try again, or email fionaxu.sh@outlook.com.';sync();return}out.textContent='Sent. Thank you! I\'ll get back to you soon.';msg.value='';sync()}).catch(()=>{out.textContent='Could not send. Please try again, or email fionaxu.sh@outlook.com.';sync()})});
+document.getElementById('note').addEventListener('submit',e=>{e.preventDefault();if(send.disabled)return;send.disabled=true;out.textContent='Sending…';fetch('https://formsubmit.co/ajax/fionaxu.sh@outlook.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'New note from your website',_template:'table',_captcha:'false',_replyto:contact.value.trim(),_honey:document.getElementById('honey').value,email:contact.value.trim(),note:msg.value.trim()})}).then(r=>r.json()).then(d=>{if(String(d.success)!=='true'){out.textContent=d.message?String(d.message):'Could not send. Please try again, or email fionaxu.sh@outlook.com.';sync();return}out.textContent='Sent. Thank you! I\'ll get back to you soon.';msg.value='';sync()}).catch(()=>{out.textContent='Could not send. Please try again, or email fionaxu.sh@outlook.com.';sync()})});
 }
 {
 // Spray: tiny leaves burst off the cursor as it moves, spring-bounce, then fade (mouse only, off for reduced motion)
