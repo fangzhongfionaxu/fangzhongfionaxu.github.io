@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fiona Xu 徐方中</title>
-<meta name="description" content="Fiona Xu (徐方中): pick a leaf to see who I am, my works and my writings.">
+<meta name="description" content="Fiona Xu (徐方中): who I am, my works, my writings, and a place to leave me a note.">
 <meta property="og:title" content="Fiona Xu 徐方中">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap">
 <link rel="preload" as="image" href="assets/landing/plant.jpg">
@@ -64,6 +64,41 @@ a{color:inherit;text-decoration:none}
   .lab::after{display:none}
 }
 @media (prefers-reduced-motion:reduce){.leaf,.hit,.bar,.hint,.lab{transition:none}}
+/* ---- Quadrant demo (2026-12-13) ---- */
+:root{--neon:#aeff07;--char:rgba(34,34,34,.85);--hv:'Helvetica Neue',Helvetica,Arial,sans-serif}
+.home,.home *{cursor:-webkit-image-set(url(assets/landing/cursor-16.png) 1x,url(assets/landing/cursor-32.png) 2x) 1 1,url(assets/landing/cursor-16.png) 1 1,auto}
+.bar{pointer-events:none;justify-content:flex-end;z-index:12}
+.home:has(.q.tr.on) .name,.home:has(.q.tr.on) .name span{color:#fff;transition:color .2s}
+.split{position:absolute;z-index:6;pointer-events:none}
+.split.v{top:0;bottom:0;left:50%;width:1px;background:repeating-linear-gradient(180deg,rgba(15,0,91,.45) 0 10px,transparent 10px 18px)}.split.h{left:0;right:0;top:50%;height:1px;background:repeating-linear-gradient(90deg,rgba(15,0,91,.45) 0 10px,transparent 10px 18px)}
+.quads{position:absolute;inset:0;z-index:8;display:grid;grid-template:1fr 1fr/1fr 1fr}
+.q{position:relative;display:grid;place-items:center;background:transparent;transition:background .25s;border:0;padding:0;font:inherit;color:inherit;text-align:center}
+.q.on{background:var(--char)}
+.q .w{font:400 18px/1 var(--hv);color:#fff;opacity:0;transition:opacity .2s,color .15s;padding:12px}
+.q.on .w{opacity:1}
+.q .w:hover,.q.press .w{color:var(--neon)}
+.q:focus-visible{outline:2px solid var(--neon);outline-offset:-6px}
+.note{display:none;width:min(340px,80%);text-align:left;font:400 15px/1.4 var(--hv);color:#fff}
+.q.open .note{display:grid;gap:10px}.q.open .w{display:none}
+.note h2{margin:0 0 4px;font:400 18px/1 var(--hv);color:var(--neon)}
+.note label{font-size:14px;opacity:.85}
+.note input,.note textarea{width:100%;font:16px/1.4 var(--hv);padding:10px 12px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.06);color:#fff;border-radius:0}
+.note textarea{min-height:110px;resize:vertical}
+.note textarea:disabled{opacity:.35}
+.note input:focus,.note textarea:focus{outline:2px solid var(--neon);outline-offset:0}
+.note .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.note button{font:400 16px/1 var(--hv);padding:12px 18px;min-height:44px;border:1px solid var(--neon);background:transparent;color:var(--neon)}
+.note button:disabled{opacity:.35;border-color:#fff;color:#fff}
+.note button:not(:disabled):hover{background:var(--neon);color:#222}
+.note .x{border:0;color:#fff;padding:12px 4px;opacity:.7}
+.note .msg{min-height:1.2em;font-size:13px;color:var(--neon)}
+@media (hover:none){.q .w{opacity:1;color:var(--indigo);background:rgba(255,255,255,.8);padding:10px 14px}}
+.name{font-size:clamp(16px,2.75cqw,40px);white-space:nowrap}
+.name span{display:inline;margin:0 0 0 .45em;font-size:.8em;letter-spacing:.08em;vertical-align:baseline}
+.flutter{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:50;pointer-events:none}
+.own-cursor .home,.own-cursor .home *{cursor:none}
+.own-cursor .note input,.own-cursor .note textarea{cursor:text}
+
 </style>
 </head>
 <body>
@@ -74,44 +109,97 @@ a{color:inherit;text-decoration:none}
     <img class="layer bw-plant" src="assets/landing/plant.jpg" alt="" aria-hidden="true">
     <div class="layer mask" aria-hidden="true"></div>
     <img class="leaf" data-id="2" src="assets/landing/leaf-2.png" alt="" style="--fill:#1a0e54;left:54.0%;top:52.8%;width:12.833%;height:6.8%"><img class="leaf" data-id="3" src="assets/landing/leaf-3.png" alt="" style="--fill:#1a0e54;left:52.333%;top:30.7%;width:5.75%;height:4.3%"><img class="leaf" data-id="4a" src="assets/landing/leaf-4a.png" alt="" style="--fill:#aeff07;left:56.167%;top:47.3%;width:4.833%;height:3.8%"><img class="leaf" data-id="4b" src="assets/landing/leaf-4b.png" alt="" style="--fill:#1a0e54;left:66.583%;top:55.1%;width:18.083%;height:19.3%"><img class="leaf" data-id="4d" src="assets/landing/leaf-4d.png" alt="" style="--fill:#1a0e54;left:48.917%;top:60.9%;width:9.25%;height:14.7%"><img class="leaf" data-id="6a" src="assets/landing/leaf-6a.png" alt="" style="--fill:#aeff07;left:52.833%;top:31.2%;width:4.083%;height:4.2%"><img class="leaf" data-id="6b" src="assets/landing/leaf-6b.png" alt="" style="--fill:#aeff07;left:43.0%;top:67.2%;width:6.333%;height:8.3%"><img class="leaf" data-id="7a" src="assets/landing/leaf-7a.png" alt="" style="--fill:#aeff07;left:35.167%;top:31.2%;width:3.083%;height:3.7%"><img class="leaf" data-id="7b" src="assets/landing/leaf-7b.png" alt="" style="--fill:#aeff07;left:29.75%;top:34.7%;width:3.083%;height:1.9%"><img class="leaf" data-id="8" src="assets/landing/leaf-8.png" alt="" style="--fill:#aeff07;left:57.75%;top:37.3%;width:4.167%;height:6.3%"><img class="leaf" data-id="9" src="assets/landing/leaf-9.png" alt="" style="--fill:#1a0e54;left:54.75%;top:39.5%;width:3.0%;height:8.9%"><img class="leaf" data-id="10" src="assets/landing/leaf-10.png" alt="" style="--fill:#1a0e54;left:28.5%;top:53.1%;width:10.417%;height:10.1%"><img class="leaf" data-id="11" src="assets/landing/leaf-11.png" alt="" style="--fill:#1a0e54;left:37.833%;top:44.4%;width:4.667%;height:14.4%"><img class="leaf" data-id="12" src="assets/landing/leaf-12.png" alt="" style="--fill:#1a0e54;left:22.25%;top:39.4%;width:15.333%;height:10.9%"><img class="leaf" data-id="13a" src="assets/landing/leaf-13a.png" alt="" style="--fill:#1a0e54;left:43.667%;top:31.4%;width:4.0%;height:4.2%"><img class="leaf" data-id="13b" src="assets/landing/leaf-13b.png" alt="" style="--fill:#aeff07;left:42.583%;top:39.4%;width:5.083%;height:2.7%"><img class="leaf" data-id="13c" src="assets/landing/leaf-13c.png" alt="" style="--fill:#aeff07;left:28.583%;top:50.6%;width:7.583%;height:4.3%"><img class="leaf" data-id="14" src="assets/landing/leaf-14.png" alt="" style="--fill:#aeff07;left:23.583%;top:52.7%;width:5.75%;height:22.6%"><img class="leaf" data-id="15" src="assets/landing/leaf-15.png" alt="" style="--fill:#aeff07;left:67.333%;top:37.0%;width:12.0%;height:18.2%">
-    <a class="hit" href="me.html" data-leaf="2" style="left:60.42%;top:56.20%"><span class="lab indigo" data-xy="x0.60 y0.56">me!</span></a><a class="hit" href="me.html#research" data-leaf="15" style="left:73.33%;top:46.10%"><span class="lab lime" data-xy="x0.73 y0.46">works</span></a><a class="hit" href="writing.html" data-leaf="14" style="left:26.46%;top:64.00%"><span class="lab lime" data-xy="x0.26 y0.65">writings</span></a>
+    
   </div>
   <header class="bar">
-    <nav class="tabs" aria-label="Primary navigation"><a class="ltab" href="me.html" data-leaf="2" data-n="01"><img src="assets/landing/leaf-2.png" alt="">me!</a><a class="ltab" href="me.html#research" data-leaf="15" data-n="02"><img src="assets/landing/leaf-15.png" alt="">works</a><a class="ltab" href="writing.html" data-leaf="14" data-n="03"><img src="assets/landing/leaf-14.png" alt="">writings</a></nav>
+    
     <h1 class="name">Fiona Xu<span>徐方中</span></h1>
   </header>
-  <div class="xh xv"></div><div class="xh xhh"></div><div class="xy" id="xy"></div>
-  <p class="hint">Pick a leaf</p>
-  <div class="cover" id="cover" aria-hidden="true"></div>
+  
+  <div class="quads" id="quads">
+    <a class="q tl" href="me.html" data-go="me"><span class="w">me!</span></a>
+    <a class="q tr" href="works.html" data-go="works"><span class="w">works</span></a>
+    <a class="q bl" href="writings.html" data-go="writings"><span class="w">writings</span></a>
+    <div class="q br" tabindex="0" role="button" aria-label="Leave me a note"><span class="w">leave me a note</span>
+      <form class="note" id="note" novalidate>
+        <input type="text" name="_honey" id="honey" tabindex="-1" autocomplete="off" style="display:none">
+        <h2>leave me a note</h2>
+        <label for="contact">How do I reach out to you?</label>
+        <input id="contact" autocomplete="email" placeholder="Email, phone or LinkedIn">
+        <label for="msg">Your note</label>
+        <textarea id="msg" disabled placeholder="Fill in how to reach you first"></textarea>
+        <div class="row"><button type="button" class="x" id="close">close</button><button id="send" disabled>Send note</button></div>
+        <p class="msg" id="out" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+  <canvas class="flutter" id="flutter" aria-hidden="true"></canvas>
+
 </main>
-<script>
-const home=document.getElementById('home');
-const leaf=id=>home.querySelector('.leaf[data-id="'+id+'"]');
-const cover=document.getElementById('cover');
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-home.querySelectorAll('a[data-leaf]').forEach(a=>{
-  const l=leaf(a.dataset.leaf);
-  ['mouseenter','focus'].forEach(e=>a.addEventListener(e,()=>l.classList.add('glow')));
-  ['mouseleave','blur'].forEach(e=>a.addEventListener(e,()=>l.classList.remove('glow')));
-  a.addEventListener('click',e=>{
-    if(reduce||e.metaKey||e.ctrlKey||e.shiftKey||e.button!==0)return;
-    e.preventDefault();l.classList.remove('glow');
-    // Grow the leaf from its spot to the screen centre until it covers the whole screen, then open the page
-    const r=l.getBoundingClientRect(),W=innerWidth,H=innerHeight;
-    const s=2.2*Math.hypot(W,H)/Math.max(8,Math.min(r.width,r.height));
-    const dx=W/2-(r.left+r.width/2),dy=H/2-(r.top+r.height/2);
-    l.classList.add('go');home.classList.add('zoom');
-    requestAnimationFrame(()=>{l.style.transform=`translate(${dx}px,${dy}px) scale(${s})`});
-    cover.style.background=getComputedStyle(l).getPropertyValue('--fill')||'';
-    setTimeout(()=>cover.classList.add('on'),700);
-    setTimeout(()=>{location.href=a.getAttribute('href')},950);
-  });
+<script>{
+const qs=[...document.querySelectorAll('.q')],br=document.querySelector('.q.br');
+const contact=document.getElementById('contact'),msg=document.getElementById('msg'),send=document.getElementById('send'),out=document.getElementById('out');
+// Lighting a quadrant; leaving the note quadrant hides its form (typed text is kept)
+const set=q=>{if(q!==br&&br.classList.contains('open')){br.classList.remove('open');out.textContent='';if(br.contains(document.activeElement))document.activeElement.blur()}qs.forEach(x=>x.classList.toggle('on',x===q))};
+qs.forEach(q=>{
+  q.addEventListener('pointerenter',()=>set(q));
+  q.addEventListener('focus',()=>{if(!br.classList.contains('open'))set(q)});
+  q.addEventListener('pointerdown',()=>q.classList.add('press'));
+  q.addEventListener('pointerup',()=>q.classList.remove('press'));
 });
-const xy=document.getElementById('xy');
-if(matchMedia('(hover: hover) and (pointer: fine)').matches)home.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;home.style.setProperty('--mx',e.clientX+'px');home.style.setProperty('--my',e.clientY+'px');xy.textContent='x '+(e.clientX/innerWidth).toFixed(2)+'  y '+(e.clientY/innerHeight).toFixed(2);home.classList.add('ptr')});
-home.addEventListener('pointerleave',()=>home.classList.remove('ptr'));
-// Coming back with the browser's Back button: reset the zoom
-addEventListener('pageshow',()=>{home.classList.remove('zoom');cover.classList.remove('on');home.querySelectorAll('.leaf.go').forEach(l=>{l.classList.remove('go');l.style.transform=''})});
+document.getElementById('quads').addEventListener('pointerleave',()=>set(null));
+const openNote=()=>{set(br);br.classList.add('open');contact.focus()};
+br.addEventListener('click',e=>{if(!br.classList.contains('open'))openNote()});
+br.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target===br){e.preventDefault();openNote()}});
+const closeNote=()=>{br.classList.remove('open');out.textContent=''};
+document.getElementById('close').addEventListener('click',e=>{e.stopPropagation();closeNote();set(null)});
+const sync=()=>{const ok=contact.value.trim().length>0;msg.disabled=!ok;msg.placeholder=ok?'Write your note':'Fill in how to reach you first';send.disabled=!(ok&&msg.value.trim())};
+contact.addEventListener('input',sync);msg.addEventListener('input',sync);
+document.getElementById('note').addEventListener('submit',e=>{e.preventDefault();if(send.disabled)return;send.disabled=true;out.textContent='Sending…';fetch('https://formsubmit.co/ajax/fionaxu.sh@outlook.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'New note from your website',_template:'table',_captcha:'false',_honey:document.getElementById('honey').value,contact:contact.value.trim(),note:msg.value.trim()})}).then(r=>r.json()).then(d=>{if(String(d.success)!=='true')throw 0;out.textContent='Sent. Thank you! I\'ll reach out soon.';msg.value='';sync()}).catch(()=>{out.textContent='Could not send. Please try again, or email fionaxu.sh@outlook.com.';sync()})});
+}
+{
+// Spray: tiny leaves burst off the cursor as it moves, spring-bounce, then fade (mouse only, off for reduced motion)
+const cv=document.getElementById('flutter'),cx=cv.getContext('2d');
+const fine=matchMedia('(hover: hover) and (pointer: fine)').matches,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(fine&&!still){
+  document.documentElement.classList.add('own-cursor');
+  const cur=new Image();cur.src='assets/landing/cursor-32.png';
+  const src=['6a','6a','15','8','3','2','10'].map(id=>document.querySelector('.leaf[data-id="'+id+'"]'));
+  // Tunables (Fiona approved defaults)
+  const DEF={K:.03,DAMP:.53,KICK_MIN:.5,KICK_MAX:25,LIFE:350,SPREAD:70,STEP:19,LMIN:1.5,LMAX:14};
+  const T=DEF,MAX_PER_FRAME=4,MAX=200;
+  const home=document.getElementById('home');
+  let W,H,mx=0,my=0,lx=0,ly=0,vis=0,want=0,on=false,acc=0,last=performance.now(),parts=[];
+  const size=()=>{const d=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)};
+  size();addEventListener('resize',size);
+  addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mx=e.clientX;my=e.clientY;want=1;if(!on){lx=mx;ly=my;on=true}});
+  document.documentElement.addEventListener('pointerleave',()=>want=0);
+  const spawn=(x,y,ux,uy,spd,now)=>{
+    const back=Math.atan2(-uy,-ux)+(Math.random()*2-1)*T.SPREAD*Math.PI/180;           // mostly backward and sideways
+    const kick=Math.min(T.KICK_MAX,T.KICK_MIN+spd*.25)*(.7+Math.random()*.6);
+    const vx=Math.cos(back)*kick,vy=Math.sin(back)*kick,R=kick*3;           // rest spot the spring settles on
+    parts.push({x:x+7,y:y+6,ax:x+7+Math.cos(back)*R,ay:y+6+Math.sin(back)*R,vx,vy,
+      im:src[(Math.random()*src.length)|0],L:T.LMIN+Math.random()*Math.max(0,T.LMAX-T.LMIN),r:Math.random()*6.283,vr:(Math.random()*2-1)*.5,r0:0,born:now});
+    parts[parts.length-1].r0=parts[parts.length-1].r;
+    if(parts.length>MAX)parts.shift()};
+  const loop=now=>{
+    const f=Math.min(3,(now-last)/16.67);last=now;
+    const dx=mx-lx,dy=my-ly,d=Math.hypot(dx,dy);lx=mx;ly=my;
+    if(d>0&&want){acc+=d;let n=0;while(acc>=T.STEP&&n<MAX_PER_FRAME){acc-=T.STEP;n++;const t=Math.random();spawn(mx-dx*t,my-dy*t,dx/d,dy/d,d,now)}if(n===MAX_PER_FRAME)acc=0}
+    vis+=(want-vis)*.12;cx.clearRect(0,0,W,H);
+    const base=.85;
+    parts=parts.filter(p=>now-p.born<T.LIFE);
+    for(const p of parts){
+      for(let i=0;i<Math.round(f)||i<1;i++){                                 // spring toward rest spot, overshoot, settle
+        p.vx=(p.vx+(p.ax-p.x)*T.K)*T.DAMP;p.vy=(p.vy+(p.ay-p.y)*T.K)*T.DAMP;p.x+=p.vx;p.y+=p.vy;
+        p.vr=(p.vr+(p.r0-p.r)*T.K)*T.DAMP;p.r+=p.vr}
+      const life=(now-p.born)/T.LIFE,sc=p.L*(1-.4*life),iw=p.im.naturalWidth||1,ih=p.im.naturalHeight||1,k=sc/Math.max(iw,ih);
+      cx.globalAlpha=base*(1-life);cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.drawImage(p.im,-iw*k/2,-ih*k/2,iw*k,ih*k);cx.restore()}
+    if(vis>.01&&cur.naturalWidth){cx.globalAlpha=vis;cx.drawImage(cur,mx-1,my-1,16,16*cur.naturalHeight/cur.naturalWidth)}
+    requestAnimationFrame(loop)};
+  requestAnimationFrame(loop);
+}
+}
 </script>
 </body>
 </html>
