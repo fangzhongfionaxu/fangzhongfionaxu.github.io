@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fiona Xu 徐方中</title>
-<meta name="description" content="Fiona Xu (徐方中): who I am, my works, my writings, and a place to leave me a note.">
+<meta name="description" content="Fiona Xu (徐方中): who I am, my works, my writings, and a way to say hi.">
 <meta property="og:title" content="Fiona Xu 徐方中">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap">
 <link rel="preload" as="image" href="assets/landing/plant.jpg">
@@ -16,7 +16,7 @@
 html,body{margin:0;height:100%;background:#fff;color:var(--indigo);font:16px/1.5 var(--sans)}
 a{color:inherit;text-decoration:none}
 .home{position:fixed;inset:0;overflow:hidden;container-type:size}
-.art{position:absolute;left:50%;top:50%;width:max(100cqw,120cqh);aspect-ratio:6/5;transform:translate(calc(-50.83% - 1px),calc(-50.5% - 3px))} /* puts the stem hub (50.83%, 50.5% of the photo) at the screen centre, where the quadrants meet */
+.art{position:absolute;left:50%;top:50%;width:max(100cqw,120cqh);aspect-ratio:6/5;transform:translate(calc(-50.83% - 1px),calc(-50.5% - 3px))}
 .art>.layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .bw-bg{filter:grayscale(1) contrast(var(--c-bg));opacity:var(--bw-bg);-webkit-mask:url(assets/landing/bg-mask.png) center/100% 100% no-repeat;mask:url(assets/landing/bg-mask.png) center/100% 100% no-repeat}
 .bw-plant{filter:grayscale(1) contrast(var(--c-plant));opacity:var(--bw-plant);-webkit-mask:url(assets/landing/plant-mask.png) center/100% 100% no-repeat;mask:url(assets/landing/plant-mask.png) center/100% 100% no-repeat}
@@ -78,26 +78,39 @@ a{color:inherit;text-decoration:none}
 .q.on .w{opacity:1}
 .q .w:hover,.q.press .w{color:var(--neon)}
 .q:focus-visible{outline:2px solid var(--neon);outline-offset:-6px}
-.note{display:none;width:min(340px,80%);text-align:left;font:400 15px/1.4 var(--hv);color:#fff}
-.q.open .note{display:grid;gap:10px}.q.open .w{display:none}
-.note h2{margin:0 0 4px;font:400 18px/1 var(--hv);color:var(--neon)}
-.note label{font-size:14px;opacity:.85}
-.note input,.note textarea{width:100%;font:16px/1.4 var(--hv);padding:10px 12px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.06);color:#fff;border-radius:0}
-.note textarea{min-height:110px;resize:vertical}
-.note textarea:disabled{opacity:.35}
-.note input:focus,.note textarea:focus{outline:2px solid var(--neon);outline-offset:0}
-.note .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.note button{font:400 16px/1 var(--hv);padding:12px 18px;min-height:44px;border:1px solid var(--neon);background:transparent;color:var(--neon)}
-.note button:disabled{opacity:.35;border-color:#fff;color:#fff}
-.note button:not(:disabled):hover{background:var(--neon);color:#222}
-.note .x{border:0;color:#fff;padding:12px 4px;opacity:.7}
-.note .msg{min-height:1.2em;font-size:13px;color:var(--neon)}
 @media (hover:none){.q .w{opacity:1;color:var(--indigo);background:rgba(255,255,255,.8);padding:10px 14px}}
 .name{font-size:clamp(16px,2.75cqw,40px);white-space:nowrap}
 .name span{display:inline;margin:0 0 0 .45em;font-size:.8em;letter-spacing:.08em;vertical-align:baseline}
 .flutter{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:50;pointer-events:none}
-.own-cursor .home,.own-cursor .home *{cursor:none}
+.own-cursor 
+/* ---- Same-page scroll: plant screen on top, the chosen page right below (2026-12-14) ---- */
+html,body{height:auto}
+.home{position:relative;inset:auto;height:100vh;height:100svh;overflow:visible}
+html,body{overflow-x:clip}
+/* the floor photo carries on below the first screen, so every page sits on the same floor */
+.art>.ext{position:absolute;left:0;top:calc(100% - 2px);width:100%;height:0;background:url(assets/landing/floor-ext.jpg) top/100% auto no-repeat;pointer-events:none}
+@container (max-aspect-ratio:4/5){.art>.ext{display:none}}
+.below{position:relative;height:100vh;height:100svh}
+.pg{position:absolute;inset:0;display:none;place-items:center}
+.below[data-k=me] #pg-me,.below[data-k=works] #pg-works,.below[data-k=writings] #pg-writings,.below[data-k=note] #pg-note{display:grid}
+.pg h1{margin:0;font:400 clamp(40px,8vw,96px)/1 var(--hv);color:var(--indigo);letter-spacing:-.02em}
+.note{width:min(420px,86vw);display:grid;gap:10px;font:400 15px/1.4 var(--hv);color:var(--indigo)}
+.note h1{font-size:clamp(32px,5vw,52px);margin-bottom:12px}
+.note label{font-size:14px}
+.note input,.note textarea{width:100%;font:16px/1.4 var(--hv);padding:10px 12px;border:1px solid var(--indigo);background:#fff;color:var(--indigo);border-radius:0}
+.note textarea{min-height:140px;resize:vertical}
+.note textarea:disabled{opacity:.35}
+.note input:focus,.note textarea:focus{outline:2px solid var(--neon);outline-offset:0;border-color:var(--indigo)}
+.note .row{display:flex;justify-content:flex-end}
+.note button{font:400 16px/1 var(--hv);padding:12px 20px;min-height:44px;border:1px solid var(--indigo);background:var(--indigo);color:#fff}
+.note button:disabled{opacity:.3}
+.note button:not(:disabled):hover{background:var(--neon);color:var(--indigo)}
+.note .msg{min-height:1.2em;font-size:14px}
+.own-cursor body,.own-cursor body *{cursor:none}
 .own-cursor .note input,.own-cursor .note textarea{cursor:text}
+::selection{background:#1a0e54;color:#fff}
+.name,.name span{color:#1a0e54;opacity:1}
+.home:has(.q.tr.on) .name,.home:has(.q.tr.on) .name span{color:#fff}
 
 </style>
 </head>
@@ -107,7 +120,7 @@ a{color:inherit;text-decoration:none}
     <img class="layer" src="assets/landing/plant.jpg" alt="Money plant seen from above, with hand-drawn leaves">
     <img class="layer bw-bg" src="assets/landing/plant.jpg" alt="" aria-hidden="true">
     <img class="layer bw-plant" src="assets/landing/plant.jpg" alt="" aria-hidden="true">
-    <div class="layer mask" aria-hidden="true"></div>
+    <div class="layer mask" aria-hidden="true"></div><div class="ext" id="ext" aria-hidden="true"></div>
     <img class="leaf" data-id="2" src="assets/landing/leaf-2.png" alt="" style="--fill:#1a0e54;left:54.0%;top:52.8%;width:12.833%;height:6.8%"><img class="leaf" data-id="3" src="assets/landing/leaf-3.png" alt="" style="--fill:#1a0e54;left:52.333%;top:30.7%;width:5.75%;height:4.3%"><img class="leaf" data-id="4a" src="assets/landing/leaf-4a.png" alt="" style="--fill:#aeff07;left:56.167%;top:47.3%;width:4.833%;height:3.8%"><img class="leaf" data-id="4b" src="assets/landing/leaf-4b.png" alt="" style="--fill:#1a0e54;left:66.583%;top:55.1%;width:18.083%;height:19.3%"><img class="leaf" data-id="4d" src="assets/landing/leaf-4d.png" alt="" style="--fill:#1a0e54;left:48.917%;top:60.9%;width:9.25%;height:14.7%"><img class="leaf" data-id="6a" src="assets/landing/leaf-6a.png" alt="" style="--fill:#aeff07;left:52.833%;top:31.2%;width:4.083%;height:4.2%"><img class="leaf" data-id="6b" src="assets/landing/leaf-6b.png" alt="" style="--fill:#aeff07;left:43.0%;top:67.2%;width:6.333%;height:8.3%"><img class="leaf" data-id="7a" src="assets/landing/leaf-7a.png" alt="" style="--fill:#aeff07;left:35.167%;top:31.2%;width:3.083%;height:3.7%"><img class="leaf" data-id="7b" src="assets/landing/leaf-7b.png" alt="" style="--fill:#aeff07;left:29.75%;top:34.7%;width:3.083%;height:1.9%"><img class="leaf" data-id="8" src="assets/landing/leaf-8.png" alt="" style="--fill:#aeff07;left:57.75%;top:37.3%;width:4.167%;height:6.3%"><img class="leaf" data-id="9" src="assets/landing/leaf-9.png" alt="" style="--fill:#1a0e54;left:54.75%;top:39.5%;width:3.0%;height:8.9%"><img class="leaf" data-id="10" src="assets/landing/leaf-10.png" alt="" style="--fill:#1a0e54;left:28.5%;top:53.1%;width:10.417%;height:10.1%"><img class="leaf" data-id="11" src="assets/landing/leaf-11.png" alt="" style="--fill:#1a0e54;left:37.833%;top:44.4%;width:4.667%;height:14.4%"><img class="leaf" data-id="12" src="assets/landing/leaf-12.png" alt="" style="--fill:#1a0e54;left:22.25%;top:39.4%;width:15.333%;height:10.9%"><img class="leaf" data-id="13a" src="assets/landing/leaf-13a.png" alt="" style="--fill:#1a0e54;left:43.667%;top:31.4%;width:4.0%;height:4.2%"><img class="leaf" data-id="13b" src="assets/landing/leaf-13b.png" alt="" style="--fill:#aeff07;left:42.583%;top:39.4%;width:5.083%;height:2.7%"><img class="leaf" data-id="13c" src="assets/landing/leaf-13c.png" alt="" style="--fill:#aeff07;left:28.583%;top:50.6%;width:7.583%;height:4.3%"><img class="leaf" data-id="14" src="assets/landing/leaf-14.png" alt="" style="--fill:#aeff07;left:23.583%;top:52.7%;width:5.75%;height:22.6%"><img class="leaf" data-id="15" src="assets/landing/leaf-15.png" alt="" style="--fill:#aeff07;left:67.333%;top:37.0%;width:12.0%;height:18.2%">
     
   </div>
@@ -117,45 +130,58 @@ a{color:inherit;text-decoration:none}
   </header>
   
   <div class="quads" id="quads">
-    <a class="q tl" href="me.html" data-go="me"><span class="w">me!</span></a>
-    <a class="q tr" href="works.html" data-go="works"><span class="w">works</span></a>
-    <a class="q bl" href="writings.html" data-go="writings"><span class="w">writings</span></a>
-    <div class="q br" tabindex="0" role="button" aria-label="Leave me a note"><span class="w">leave me a note</span>
-      <form class="note" id="note" novalidate>
-        <input type="text" name="_honey" id="honey" tabindex="-1" autocomplete="off" style="display:none">
-        <h2>leave me a note</h2>
-        <label for="contact">How do I reach out to you?</label>
-        <input id="contact" autocomplete="email" placeholder="Email, phone or LinkedIn">
-        <label for="msg">Your note</label>
-        <textarea id="msg" disabled placeholder="Fill in how to reach you first"></textarea>
-        <div class="row"><button type="button" class="x" id="close">close</button><button id="send" disabled>Send note</button></div>
-        <p class="msg" id="out" aria-live="polite"></p>
-      </form>
-    </div>
+    <a class="q tl" href="#me" data-go="me"><span class="w">me!</span></a>
+    <a class="q tr" href="#works" data-go="works"><span class="w">works</span></a>
+    <a class="q bl" href="#writings" data-go="writings"><span class="w">writings</span></a>
+    <a class="q br" href="#note" data-go="note"><span class="w">Say hi!</span></a>
   </div>
-  <canvas class="flutter" id="flutter" aria-hidden="true"></canvas>
 
 </main>
+<div class="below" id="below" data-k="me">
+<section class="pg" id="pg-me" aria-label="me!"><h1>me!</h1></section>
+<section class="pg" id="pg-works" aria-label="works"><h1>works</h1></section>
+<section class="pg" id="pg-writings" aria-label="writings"><h1>writings</h1></section>
+<section class="pg" id="pg-note" aria-label="Say hi!">
+  <form class="note" id="note" novalidate>
+    <input type="text" name="_honey" id="honey" tabindex="-1" autocomplete="off" style="display:none">
+    <h1>Say hi!</h1>
+    <label for="contact">who is this?</label>
+    <input id="contact" type="email" required autocomplete="email" placeholder="your email">
+    <label for="msg">Your note</label>
+    <textarea id="msg" disabled placeholder="Fill in your email first"></textarea>
+    <div class="row"><span></span><button id="send" disabled>Send note</button></div>
+    <p class="msg" id="out" aria-live="polite"></p>
+  </form>
+</section>
+</div>
+<canvas class="flutter" id="flutter" aria-hidden="true"></canvas>
+
 <script>{
-const qs=[...document.querySelectorAll('.q')],br=document.querySelector('.q.br');
+// Quadrants light on hover. The page below the plant screen is whichever quadrant was lit when scrolling started,
+// and it scrolls natively (same page, same speed as any scroll).
+const qs=[...document.querySelectorAll('.q')],quads=document.getElementById('quads'),below=document.getElementById('below');
 const contact=document.getElementById('contact'),msg=document.getElementById('msg'),send=document.getElementById('send'),out=document.getElementById('out');
-// Lighting a quadrant; leaving the note quadrant hides its form (typed text is kept)
-const set=q=>{if(q!==br&&br.classList.contains('open')){br.classList.remove('open');out.textContent='';if(br.contains(document.activeElement))document.activeElement.blur()}qs.forEach(x=>x.classList.toggle('on',x===q))};
-qs.forEach(q=>{
-  q.addEventListener('pointerenter',()=>set(q));
-  q.addEventListener('focus',()=>{if(!br.classList.contains('open'))set(q)});
-  q.addEventListener('pointerdown',()=>q.classList.add('press'));
-  q.addEventListener('pointerup',()=>q.classList.remove('press'));
-});
-document.getElementById('quads').addEventListener('pointerleave',()=>set(null));
-const openNote=()=>{set(br);br.classList.add('open');contact.focus()};
-br.addEventListener('click',e=>{if(!br.classList.contains('open'))openNote()});
-br.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target===br){e.preventDefault();openNote()}});
-const closeNote=()=>{br.classList.remove('open');out.textContent=''};
-document.getElementById('close').addEventListener('click',e=>{e.stopPropagation();closeNote();set(null)});
-const sync=()=>{const ok=contact.value.trim().length>0;msg.disabled=!ok;msg.placeholder=ok?'Write your note':'Fill in how to reach you first';send.disabled=!(ok&&msg.value.trim())};
+let lit=null;
+const atTop=()=>scrollY<2;
+const set=q=>{if(!atTop())q=qs.find(x=>x.dataset.go===below.dataset.k); // once scrolling, keep the chosen quadrant lit
+  lit=q;qs.forEach(x=>x.classList.toggle('on',x===q));if(q&&atTop())below.dataset.k=q.dataset.go};
+addEventListener('scroll',()=>{if(!atTop())set(null)},{passive:true});
+const pick=(x,y)=>{const r=quads.getBoundingClientRect();return qs[(y>r.top+r.height/2?2:0)+(x>r.left+r.width/2?1:0)]};
+qs.forEach(q=>{q.addEventListener('pointerenter',()=>set(q));q.addEventListener('focus',()=>set(q));
+  q.addEventListener('pointerdown',()=>q.classList.add('press'));q.addEventListener('pointerup',()=>q.classList.remove('press'));
+  q.addEventListener('click',e=>{e.preventDefault();set(q);below.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})})});
+quads.addEventListener('pointerleave',()=>{if(atTop())set(null)});
+quads.addEventListener('pointermove',e=>{const q=pick(e.clientX,e.clientY);if(lit!==q)set(q)});
+addEventListener('touchstart',e=>{if(atTop()){const t=e.touches[0];const q=pick(t.clientX,t.clientY);below.dataset.k=q.dataset.go}},{passive:true});
+addEventListener('keydown',e=>{if(e.key==='Escape')scrollTo({top:0,behavior:'smooth'})});
+// The floor extension reaches exactly to the bottom of the page below, so it never adds extra scroll
+const ext=document.getElementById('ext');
+const fitExt=()=>{if(!ext)return;const r=ext.parentElement.getBoundingClientRect(),end=below.getBoundingClientRect().bottom;ext.style.height=Math.max(0,end-r.bottom+2)+'px'};
+addEventListener('resize',fitExt);fitExt();
+if('scrollRestoration' in history)history.scrollRestoration='manual';scrollTo(0,0);
+const sync=()=>{const ok=contact.value.trim().length>0&&contact.checkValidity();msg.disabled=!ok;msg.placeholder=ok?'leave a note':'Fill in your email first';send.disabled=!(ok&&msg.value.trim())};
 contact.addEventListener('input',sync);msg.addEventListener('input',sync);
-document.getElementById('note').addEventListener('submit',e=>{e.preventDefault();if(send.disabled)return;send.disabled=true;out.textContent='Sending…';fetch('https://formsubmit.co/ajax/fionaxu.sh@outlook.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'New note from your website',_template:'table',_captcha:'false',_honey:document.getElementById('honey').value,contact:contact.value.trim(),note:msg.value.trim()})}).then(r=>r.json()).then(d=>{if(String(d.success)!=='true')throw 0;out.textContent='Sent. Thank you! I\'ll reach out soon.';msg.value='';sync()}).catch(()=>{out.textContent='Could not send. Please try again, or email fionaxu.sh@outlook.com.';sync()})});
+document.getElementById('note').addEventListener('submit',e=>{e.preventDefault();if(send.disabled)return;send.disabled=true;out.textContent='Sending…';fetch('https://formsubmit.co/ajax/fionaxu.sh@outlook.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'New note from your website',_template:'table',_captcha:'false',_honey:document.getElementById('honey').value,email:contact.value.trim(),note:msg.value.trim()})}).then(r=>r.json()).then(d=>{if(String(d.success)!=='true'){out.textContent=d.message?String(d.message):'Could not send. Please try again, or email fionaxu.sh@outlook.com.';sync();return}out.textContent='Sent. Thank you! I\'ll get back to you soon.';msg.value='';sync()}).catch(()=>{out.textContent='Could not send. Please try again, or email fionaxu.sh@outlook.com.';sync()})});
 }
 {
 // Spray: tiny leaves burst off the cursor as it moves, spring-bounce, then fade (mouse only, off for reduced motion)
